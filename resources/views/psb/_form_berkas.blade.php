@@ -63,6 +63,7 @@
                 <label style="font-weight:bold; font-size:14px; color:#2e7d32;">
                     Mendapatkan Info PPATQ-RF Dari Mana? <span class="text-danger">*</span>
                 </label>
+                <div id="sumber_informasi_error" class="text-danger font-weight-bold" style="font-size:12px;"></div>
                 <div class="mt-2">
                     <div class="form-check mb-2">
                         <input class="form-check-input" type="radio" name="sumber_informasi" id="sumber_saudara_klasik" value="saudara_keluarga_alumni" {{ $currentSumber === 'saudara_keluarga_alumni' ? 'checked' : '' }} required>
@@ -108,10 +109,10 @@
         $('input[name="sumber_informasi"]').on('change', function() {
             if ($(this).val() === 'lainnya') {
                 $('#wrapper_sumber_lainnya_klasik').show();
-                $('#sumber_informasi_keterangan_klasik').focus();
+                $('#sumber_informasi_keterangan_klasik').attr('required', true).focus();
             } else {
                 $('#wrapper_sumber_lainnya_klasik').hide();
-                $('#sumber_informasi_keterangan_klasik').val('');
+                $('#sumber_informasi_keterangan_klasik').removeAttr('required').val('');
             }
         });
         //let data = "";

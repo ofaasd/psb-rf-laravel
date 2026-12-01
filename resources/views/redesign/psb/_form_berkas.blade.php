@@ -139,6 +139,8 @@
             $currentKet = $psb_peserta->sumber_informasi_keterangan ?? '';
         @endphp
 
+        <div id="sumber_informasi_error" class="text-xs font-semibold text-rose-600"></div>
+
         <!-- Radio Options Grid -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             

@@ -176,6 +176,25 @@ class psbController extends Controller
             //echo json_encode($array);
             $hitung++;
         }
+
+        if ($request->input('is_finish') == '1') {
+            if (empty($request->sumber_informasi)) {
+                $array[] = [
+                    'code' => 4,
+                    'status' => 'error',
+                    'msg' => 'Sumber informasi pendaftaran PPATQ-RF wajib dipilih.'
+                ];
+                $hitung++;
+            } elseif ($request->sumber_informasi === 'lainnya' && empty(trim((string) $request->sumber_informasi_keterangan))) {
+                $array[] = [
+                    'code' => 5,
+                    'status' => 'error',
+                    'msg' => 'Keterangan sumber informasi lainnya wajib diisi.'
+                ];
+                $hitung++;
+            }
+        }
+
         if($hitung > 0){
             echo json_encode($array);
         }else{
@@ -188,6 +207,13 @@ class psbController extends Controller
         }
     }
     public function store(Request $request){
+        $request->validate([
+            'sumber_informasi' => 'required|string',
+            'sumber_informasi_keterangan' => 'required_if:sumber_informasi,lainnya|nullable|string',
+        ], [
+            'sumber_informasi.required' => 'Sumber informasi pendaftaran PPATQ-RF wajib dipilih.',
+            'sumber_informasi_keterangan.required_if' => 'Sebutkan sumber informasi lainnya.',
+        ]);
 
         $user = new UserPsb();
         $gelombang = PsbGelombang::where('id',$request->gelombang)->first();

@@ -60,10 +60,32 @@
 
             var form = $("#example-form");
             form.validate({
-                errorPlacement: function errorPlacement(error, element) { element.before(error); },
+                errorPlacement: function errorPlacement(error, element) {
+                    if (element.attr("name") === "sumber_informasi" && $("#sumber_informasi_error").length) {
+                        $("#sumber_informasi_error").html(error);
+                    } else {
+                        element.before(error);
+                    }
+                },
                 rules: {
                     confirm: {
                         equalTo: "#password"
+                    },
+                    sumber_informasi: {
+                        required: true
+                    },
+                    sumber_informasi_keterangan: {
+                        required: function() {
+                            return $('input[name="sumber_informasi"]:checked').val() === 'lainnya';
+                        }
+                    }
+                },
+                messages: {
+                    sumber_informasi: {
+                        required: "Sumber informasi pendaftaran PPATQ-RF wajib dipilih."
+                    },
+                    sumber_informasi_keterangan: {
+                        required: "Sebutkan sumber informasi lainnya."
                     }
                 }
             });
@@ -116,7 +138,7 @@
                 },
                 onFinished: function (event, currentIndex)
                 {
-                    const myForm = form.serialize();
+                    const myForm = form.serialize() + '&is_finish=1';
                     const url = "{{URL::to('psb/validation')}}";
                     $(".riple-frame").show();
                     $.ajax({
